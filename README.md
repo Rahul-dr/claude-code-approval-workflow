@@ -28,17 +28,19 @@ flowchart LR
 |---|---|
 | `CLAUDE.md` | The rules Claude follows. The `[placeholders]` are filled in on the first day |
 | `.claude/settings.json` | What Claude is blocked from doing, or must ask about first |
-| `FIRST-DAY-PROMPT.md` | The first message you give Claude in a new project |
+| `.claude/skills/first-day/SKILL.md` | The `/first-day` command, which sets up a new project. Only you can start it |
 
 ## How to start
 
 1. Click **Use this template** and create your repo.
 2. Clone it and open the folder in Claude Code.
 3. Check `.claude/settings.json` (see [Settings to check](#settings-to-check)).
-4. Paste the text of `FIRST-DAY-PROMPT.md` as your first message.
+4. Type `/first-day`.
 5. Answer the questions, correct the summary, and approve the plan.
 
 Claude then sets up your project files. It writes application code only after you approve the first feature.
+
+**Tip:** For big features, press `Shift+Tab` until plan mode is on, so Claude plans before it edits files.
 
 ## Main rules
 

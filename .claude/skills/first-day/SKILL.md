@@ -1,3 +1,9 @@
+---
+name: first-day
+description: Set up a new project. Interview the user, propose a plan, and create the project files after approval.
+disable-model-invocation: true
+---
+
 This is a new project. Follow CLAUDE.md. Do not create, edit or install anything until I approve.
 
 STEP 1: ASK
