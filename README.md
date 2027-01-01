@@ -2,6 +2,12 @@
 
 A GitHub template for starting a new project with [Claude Code](https://claude.com/claude-code), where Claude explains first and you approve before anything is built.
 
+<p align="center">
+  <img src="assets/demo.svg" width="700" alt="Demo: Claude explains, you approve, Claude builds, you test and commit">
+  <br>
+  <sub>A made-up example</sub>
+</p>
+
 ## Why it helps
 
 - **You see the plan before the code.** Mistakes are cheaper to fix in a plan.

@@ -38,6 +38,6 @@ Wait for my approval. After I approve, do only this:
 - Fill the [placeholders] in CLAUDE.md from my answers
 - Create DECISIONS.md with the approved decisions
 - Create BUILD_PLAN.md with four headings: Done, In progress, Next, Parked
-- As the last step, replace README.md with one for this project and remove the LICENSE file
+- As the last step, replace README.md with one for this project, and remove the LICENSE file and assets/demo.svg
 
 Show me these files. Write application code only after I approve the first feature separately.
