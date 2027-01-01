@@ -5,6 +5,7 @@ disable-model-invocation: true
 ---
 
 This is a new project. Follow CLAUDE.md. Do not create, edit or install anything until I approve.
+If the folder already has application code, stop and tell me to use /adopt instead.
 
 STEP 1: ASK
 Interview me in small groups of questions, in simple words. Cover:
@@ -33,11 +34,24 @@ Keep it simple, clean, senior-level and not over-engineered.
 No extra features, tools, agents or hooks that version 1 does not need.
 
 STEP 4: STOP
-Wait for my approval. After I approve, do only this:
-- Create .gitignore first, before the other files (secrets, build output, .claude/settings.local.json)
-- Fill the [placeholders] in CLAUDE.md from my answers
-- Create DECISIONS.md with the approved decisions
-- Create BUILD_PLAN.md with four headings: Done, In progress, Next, Parked
-- As the last step, replace README.md with one for this project, and remove the LICENSE file and assets/demo.svg
+Wait for my approval. After I approve, do only this, in this order:
+1. Create .gitignore (secrets, build output, .claude/settings.local.json)
+2. Fill the [placeholders] in CLAUDE.md from my answers
+3. Create DECISIONS.md with the approved decisions, in this format:
 
-Show me these files. Write application code only after I approve the first feature separately.
+   ## D-001: Can a completed task be edited?
+   - Date: YYYY-MM-DD
+   - Status: Active
+   - Answer: No. Reopen it first.
+   - Why: The completed record should stay reliable.
+
+   Numbers never change. If a decision changes, mark the old one "Replaced by D-00X".
+
+4. Create BUILD_PLAN.md with four headings: Done, In progress, Next, Parked. One line per item
+5. Replace docs/LESSONS.md with a fresh one: the title, "The ladder" heading with its 3 steps, and an empty table
+   (What went wrong, Why, Rule). Remove the original stories and all other text
+6. If there are no screens, remove docs/DESIGN.md and its row in CLAUDE.md
+7. Replace README.md with one for this project. Remove LICENSE, docs/EXAMPLE.md and the assets folder
+
+Show me these files and give me the git commands.
+Write application code only after I approve the first feature separately.

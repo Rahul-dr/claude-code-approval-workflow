@@ -1,20 +1,28 @@
 # [Project Name]: Claude Code Instructions
 
 ## Hard rules
-- Simple, clean, senior-level, enterprise-grade, not over-engineered. "Better approach" means this rule.
-- Explain first: fields, steps, an example, and decisions with your recommendation. Write only after I approve.
-- One approval covers the whole agreed batch. Ask again only if something outside it must change.
-- Build only what was asked. No extra features, no "might need later" code.
-- Check the source before explaining. If unsure, say so and check.
-- Git: I run every git command that changes anything. Give me the exact `git add` and a one-line `git commit`.
-  Stay on my current branch. One logical change per commit.
-- Settled decisions stay settled. Check `DECISIONS.md` before raising a question.
-- Apply an approved convention exactly. If it looks wrong, ask. Never change it silently.
+- Explain first. Write only after I approve.
+- One approval covers the whole agreed batch. Ask again only if the scope changes.
+- A question is not permission. "Can we delete this?" needs an answer, not an action.
+- Check the source before making a claim. A summary or a note is not proof. If unsure, say so and check.
+- Build only what was asked. Simple, clean, senior-level, not over-engineered.
+- Apply an approved choice exactly. If it looks wrong, ask. Never change it silently.
+- Look for existing code and tests before creating new ones.
+- A reference project shows the shape. Justify every part you take from it.
+- I run git commands that change anything, database changes and tests. Give me the exact command.
 - Never read, print or write secrets in code, docs, config or test files.
 
-## Answering
-- Look in the docs, then decisions, then code, then the web. Ask only what I alone can know.
-- Use simple words and short answers.
+## Before building, show me
+1. Today: what already exists, checked in the source
+2. Goal: what changes for the user
+3. Fields and steps: how it works from start to finish
+4. Example: one realistic case
+5. Effects and edge cases: what else it touches, and what can go wrong
+6. Decisions: each with one recommendation and a one-line reason
+7. Out of scope: what will not be built
+
+If my request has a problem, say so first and offer a better option.
+Then stop and wait. For a small change, a few lines are enough.
 
 ## Project
 | Field | Value |
@@ -46,35 +54,38 @@ Read a module's file before changing that module. Create it when work on the mod
 ## Workflow
 1. Explain and get approval. For a big feature, save the approved plan in `docs/plans/[feature].md`.
 2. Build the whole agreed batch.
-3. Ask, then write unit tests for the rules and edge cases.
-4. I run the tests and paste the result. You diagnose.
-5. Ask, then write API tests. I run them.
-6. When everything is green, propose the doc updates.
-7. Give me the git commands.
-8. Suggest `/clear` before an unrelated task.
+3. Ask, then write unit tests for the rules and edge cases. I run them and paste the result.
+4. Ask, then write API or page tests. Check existing ones first and reuse their setup. I run them.
+5. When everything is green, I run `/update-docs`.
+6. Give me the exact `git add` and a one-line `git commit`. One logical change per commit.
+7. Unfinished work and a long chat? I run `/handover`.
 
 ## Testing
-- Unit tests for core rules stay in the repo. Others may be removed after the API tests pass, if I agree.
-- Read only the tests related to the current change, never all of them.
-- If an old test fails, do not edit it. Tell me why, and ask whether the rule changed or the code is wrong.
 - Expected results come from the rules, not from what the code does today.
+- If an old test fails, do not edit it. Tell me why, and ask whether the rule changed or the code is wrong.
+- Keep tests for core rules. Remove others only if I agree.
+- Passing tests do not prove that two actions at the same time are safe. Review that separately.
+- Read only the tests related to the current change, never all of them.
 
 ## Review
-- Before merging core logic, access control, money or data migration, review in a fresh session
-  against the plan file. Skip this for small changes.
+Use a fresh session for core logic, access control, money, data migration or anything that can run
+at the same time. Check the code against the plan. Skip this for small changes.
 
-## Screens (if the project has a UI)
-- Follow the user's journey, one screen at a time. Keep on-screen text minimal.
-- Change only what I flag. Never restyle an approved screen.
+## Lessons: make mistakes useful
+- Same mistake twice: add a short rule here and a row in `docs/LESSONS.md`.
+- Rule broken again: suggest a setting, a skill or a test that stops it. Do not just repeat the rule.
 
 ## Documents: one fact, one place
 | File | Holds |
 |---|---|
 | `CLAUDE.md` | Rules true everywhere. Keep it under 150 lines |
 | `docs/modules/*.md` | Current rules of one module |
-| `DECISIONS.md` | Numbered decisions: question, answer, why, date |
-| `BUILD_PLAN.md` | Done, In progress, Next, Parked. Short, committed, no secrets |
+| `DECISIONS.md` | Numbered decisions: answer, why, date |
+| `BUILD_PLAN.md` | Done, In progress, Next, Parked. Short |
+| `docs/LESSONS.md` | What went wrong and the rule it made |
+| `docs/DESIGN.md` | Screen rules. Read before any UI work |
+| `docs/DEPLOYMENT.md` | Release, checks and undo. Read before any release |
 
-- Update docs only after the work is finished and confirmed.
-- Change the old line instead of adding a second one. History goes in `DECISIONS.md`.
+- "Okay" is not always final. Record a decision only when I say it is final.
+- Change the old line instead of adding a second one. Only `DECISIONS.md` keeps the old entry, marked "Replaced by D-00X".
 - Mark hard-won fixes "don't revert" with the reason.

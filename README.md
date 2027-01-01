@@ -1,6 +1,6 @@
 # Claude Code Approval Workflow
 
-A GitHub template for starting a new project with [Claude Code](https://claude.com/claude-code), where Claude explains first and you approve before anything is built.
+A [Claude Code](https://claude.com/claude-code) template built from real mistakes. Claude explains, you approve, then it builds.
 
 <p align="center">
   <img src="assets/demo.svg" width="700" alt="Demo: Claude explains, you approve, Claude builds, you test and commit">
@@ -8,12 +8,14 @@ A GitHub template for starting a new project with [Claude Code](https://claude.c
   <sub>A made-up example</sub>
 </p>
 
-## Why it helps
+## The idea
 
-- **You see the plan before the code.** Mistakes are cheaper to fix in a plan.
-- **You control git.** Claude gives you the commands, and you run them.
-- **Decisions are written down.** Settled questions are not asked again.
-- **Docs stay current.** They are updated after the work is tested.
+Most rule files tell Claude what to do. This one also shows **why each lesson was learned**, and what to do when a rule is not enough:
+
+> Same mistake twice? Write a rule.
+> Rule broken again? Make it a setting, a skill or a test.
+
+See the real [lessons](docs/LESSONS.md), and [one feature from request to commit](docs/EXAMPLE.md).
 
 ## How it works
 
@@ -22,74 +24,82 @@ flowchart LR
     A[Claude explains] --> B{You approve?}
     B -- No --> A
     B -- Yes --> C[Claude builds]
-    C --> D[Test together]
+    C --> D[You test]
     D -- Fails --> C
-    D -- Passes --> E[Docs updated]
+    D -- Passes --> E[Update docs]
     E --> F[You commit]
 ```
 
+## Start
+
+**New project**
+
+1. Click **Use this template**, then clone your new repo.
+2. Check `.claude/settings.json` (see [Settings](#settings)).
+3. Open Claude Code in the folder and type `/first-day`.
+
+**Existing project**
+
+1. Commit your current work.
+2. Download this repo as a ZIP, then copy `.claude/`, `docs/` and `CLAUDE.md` into your project. Do not overwrite your own files. If you already have a `CLAUDE.md`, copy this one as `CLAUDE.template.md`. If you have a `.claude/settings.json`, add these rules to it by hand.
+3. Commit the copied files, so you can undo them easily.
+4. Open Claude Code and type `/adopt`.
+
+Nothing is created or changed until you approve.
+
+## Commands
+
+Only you can start these. Claude cannot run them by itself.
+
+| Command | Use it when |
+|---|---|
+| `/first-day` | You start a new project |
+| `/adopt` | You bring this into an existing project |
+| `/update-docs` | A feature is finished and tested |
+| `/handover` | The chat is long and the work is not finished |
+
+## Every day
+
+- Start with **"Continue from the build plan. Today's task is X."** Not "analyse the whole project".
+- Ask **"Is this correct? Which is the better approach?"** before you approve.
+- Run the tests yourself and paste the result.
+- Start a new chat for a new task.
+- For a big feature, press `Shift+Tab` until plan mode is on.
+
+For a typo or a one-line fix, skip all this and just ask.
+
 ## What is inside
 
-| File | Purpose |
+| File | Job |
 |---|---|
-| `CLAUDE.md` | The rules Claude follows. The `[placeholders]` are filled in on the first day |
-| `.claude/settings.json` | What Claude is blocked from doing, or must ask about first |
-| `.claude/skills/first-day/SKILL.md` | The `/first-day` command, which sets up a new project. Only you can start it |
+| `CLAUDE.md` | The rules Claude reads in every session. Short on purpose |
+| `.claude/settings.json` | Blocks risky git commands and reading secrets |
+| `.claude/skills/` | The four commands |
+| `docs/LESSONS.md` | What went wrong, and the rule it made |
+| `docs/EXAMPLE.md` | One feature, start to finish |
+| `docs/DESIGN.md` | Rules for screens |
+| `docs/DEPLOYMENT.md` | Release, checks and undo |
 
-## How to start
+`DECISIONS.md` and `BUILD_PLAN.md` are created when you run `/first-day` or `/adopt`.
 
-1. Click **Use this template** and create your repo.
-2. Clone it and open the folder in Claude Code.
-3. Check `.claude/settings.json` (see [Settings to check](#settings-to-check)).
-4. Type `/first-day`.
-5. Answer the questions, correct the summary, and approve the plan.
+## Settings
 
-Claude then sets up your project files. It writes application code only after you approve the first feature.
+**Git.** `commit`, `push`, `merge`, `rebase`, `reset`, `clean`, `restore`, `stash`, creating a branch (`git checkout -b` and `git switch -c`), and creating or merging a PR with `gh` are blocked on purpose. To change one, move its `Bash(...)` and `PowerShell(...)` lines from `deny` to `ask`, then update the git rule in `CLAUDE.md`.
 
-**Tip:** For big features, press `Shift+Tab` until plan mode is on, so Claude plans before it edits files.
+**Database.** Claude must ask before running `mysql`. For another database, change both lines, for example to `Bash(psql *)` and `PowerShell(psql *)`.
 
-## Main rules
+**Secrets.** Claude is blocked from reading `.env` files and `secrets` folders. This also blocks `.env.example`, so create that file yourself.
 
-- Explain first. Write only after approval.
-- One approval covers the whole agreed batch.
-- Build only what was asked.
-- You run the tests and every git command that changes anything.
-- Never read, print or write secrets.
-- Update docs only after the work is finished and confirmed.
+These settings prevent accidents. They are not full security, because the same command can be written in another way. Keep real production secrets out of the project folder.
 
-The full list is in [`CLAUDE.md`](CLAUDE.md).
+## Honest limits
 
-## When to skip it
+- Written rules are not always followed. That is why the important ones are settings.
+- It gives you more control. I have not measured whether it is faster.
 
-For a typo or a one-line fix, just ask Claude directly. This workflow is for features where a mistake would cost you time.
+## Contribute
 
-## Example
-
-A made-up example, for a to-do app:
-
-> **You:** Add a due date to tasks.
->
-> **Claude:** I would add one optional `due_date` field. Example: "Pay rent, due 5 March".
-> Decision: should past dates be allowed? I recommend no, because a new task should not start overdue.
->
-> **You:** Approved.
->
-> **Claude:** Built. Shall I write the unit tests?
->
-> **You:** Yes. *(runs them)* All passed.
->
-> **Claude:** I suggest adding the past-date rule to `docs/modules/tasks.md`. After that, run:
-> `git add` with the changed files, then `git commit -m "Add due date to tasks"`
-
-## Settings to check
-
-**Git is blocked on purpose.** Claude cannot run `git commit` or `git push`, so nothing is saved to history or shared until you do it. Merge, rebase, reset, clean, restore and stash are blocked too.
-
-To change this, edit `.claude/settings.json`. Move the `Bash(...)` and `PowerShell(...)` lines for a command from `deny` to `ask`, and Claude will ask you each time. Then update the Git rule in `CLAUDE.md` to match.
-
-**Database.** Claude must ask before running `mysql`. If you use another database, change both `mysql` lines. For PostgreSQL, use `Bash(psql *)` and `PowerShell(psql *)`.
-
-**Secrets.** Claude is blocked from reading `.env` files and `secrets` folders. These settings are a safety net, not full security, so keep real production secrets out of the project folder.
+Did Claude surprise you in a bad way? Open an issue with what happened, why, and the rule you made.
 
 ## License
 
