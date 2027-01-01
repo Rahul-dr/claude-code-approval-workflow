@@ -3,7 +3,7 @@
 A [Claude Code](https://claude.com/claude-code) template built from real mistakes. Claude explains, you approve, then it builds.
 
 <p align="center">
-  <img src="assets/demo.svg" width="700" alt="Demo: Claude explains, you approve, Claude builds, you test and commit">
+  <img src="assets/demo.svg" width="700" alt="Demo: Claude explains, you approve, Claude builds, you test, the docs are updated and you commit">
   <br>
   <sub>A made-up example</sub>
 </p>
@@ -13,6 +13,7 @@ A [Claude Code](https://claude.com/claude-code) template built from real mistake
 Most rule files tell Claude what to do. This one also shows **why each lesson was learned**, and what to do when a rule is not enough:
 
 > Same mistake twice? Write a rule.
+>
 > Rule broken again? Make it a setting, a skill or a test.
 
 See the real [lessons](docs/LESSONS.md), and [one feature from request to commit](docs/EXAMPLE.md).
