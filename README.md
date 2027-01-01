@@ -64,6 +64,7 @@ Only you can start these. Claude cannot run them by itself.
 - Ask **"Is this correct? Which is the better approach?"** before you approve.
 - Run the tests yourself and paste the result.
 - Start a new chat for a new task.
+- Let Claude's memory keep your working preferences. Project facts belong in the docs.
 - For a big feature, press `Shift+Tab` until plan mode is on.
 
 For a typo or a one-line fix, skip all this and just ask.

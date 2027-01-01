@@ -75,6 +75,11 @@ at the same time. Check the code against the plan. Skip this for small changes.
 - Same mistake twice: add a short rule here and a row in `docs/LESSONS.md`.
 - Rule broken again: suggest a setting, a skill or a test that stops it. Do not just repeat the rule.
 
+## Memory
+- Save my working preferences and lessons, with the reason.
+- Do not save secrets, or facts that are already in the project docs.
+- Correct a note when it becomes wrong.
+
 ## Documents: one fact, one place
 | File | Holds |
 |---|---|
